@@ -46,35 +46,20 @@ The reference geometry was independently produced using CadQuery/OCP 7.8.1.1, wi
 
 `OcctNet` owns strongly typed managed semantics, `OcctNative` owns the C++/OCCT boundary, and UI adapters remain isolated from each other.
 
-```text
-┌────────────────────────────────────────────────────────────────────┐
-│                       Consuming Application                        │
-│        (Documents, Feature Trees, Commands, Undo/Redo, UI)         │
-└───────────┬───────────────────────┬───────────────────────┬────────┘
-            │                       │                       │
-            ▼                       ▼                       ▼
-┌───────────────────┐   ┌───────────────────┐   ┌────────────────────┐
-│ OcctNet.WinForms  │   │    OcctNet.Wpf    │   │  OcctNet.Avalonia  │
-│     (Windows)     │   │     (Windows)     │   │ (Windows / Linux)  │
-└─────────┬─────────┘   └─────────┬─────────┘   └─────────┬──────────┘
-          │                       │                       │
-          └───────────────────────┼───────────────────────┘
-                                  ▼
-┌────────────────────────────────────────────────────────────────────┐
-│                         OcctNet (Managed)                          │
-│  Core | Geometry | Modeling | Topology | Mesh | Exchange | Viewer  │
-└─────────────────────────────────┬──────────────────────────────────┘
-                                  │ ABI 5 C API (P/Invoke)
-                                  ▼
-┌────────────────────────────────────────────────────────────────────┐
-│                     OcctNative (C++ Native Core)                   │
-│            OcctNative.dll (Win x64) / libOcctNative.so             │
-└─────────────────────────────────┬──────────────────────────────────┘
-                                  │
-                                  ▼
-┌────────────────────────────────────────────────────────────────────┐
-│               Open CASCADE Technology (OCCT 7.9.0)                 │
-└────────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TB
+    App["C# CAD application"]
+    UI["WPF / WinForms / Avalonia"]
+    Managed["OcctNet: geometry and modeling"]
+    ABI["C ABI / PInvoke"]
+    Native["OcctNative C++"]
+    OCCT["Open CASCADE 7.9"]
+    App --> UI
+    App --> Managed
+    UI --> Managed
+    Managed --> ABI
+    ABI --> Native
+    Native --> OCCT
 ```
 
 For domain directory ownership and headless boundary rules, see [Architecture and Boundaries](./docs/en-US/02_Architecture-and-Boundaries.md).

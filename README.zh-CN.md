@@ -46,35 +46,20 @@ OcctCSharpBridge 3.0 通过版本化的 ABI 5 原生 C 边界（`OcctNative`）�
 
 `OcctNet` 负责强类型托管语义，`OcctNative` 负责 C++/OCCT 边界，各 UI 适配器彼此隔离。
 
-```text
-┌────────────────────────────────────────────────────────────────────┐
-│                       Consuming Application                        │
-│        (Documents, Feature Trees, Commands, Undo/Redo, UI)         │
-└───────────┬───────────────────────┬───────────────────────┬────────┘
-            │                       │                       │
-            ▼                       ▼                       ▼
-┌───────────────────┐   ┌───────────────────┐   ┌────────────────────┐
-│ OcctNet.WinForms  │   │    OcctNet.Wpf    │   │  OcctNet.Avalonia  │
-│     (Windows)     │   │     (Windows)     │   │ (Windows / Linux)  │
-└─────────┬─────────┘   └─────────┬─────────┘   └─────────┬──────────┘
-          │                       │                       │
-          └───────────────────────┼───────────────────────┘
-                                  ▼
-┌────────────────────────────────────────────────────────────────────┐
-│                         OcctNet (Managed)                          │
-│  Core | Geometry | Modeling | Topology | Mesh | Exchange | Viewer  │
-└─────────────────────────────────┬──────────────────────────────────┘
-                                  │ ABI 5 C API (P/Invoke)
-                                  ▼
-┌────────────────────────────────────────────────────────────────────┐
-│                     OcctNative (C++ Native Core)                   │
-│            OcctNative.dll (Win x64) / libOcctNative.so             │
-└─────────────────────────────────┬──────────────────────────────────┘
-                                  │
-                                  ▼
-┌────────────────────────────────────────────────────────────────────┐
-│               Open CASCADE Technology (OCCT 7.9.0)                 │
-└────────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TB
+    App["C# CAD 应用"]
+    UI["WPF / WinForms / Avalonia"]
+    Managed["OcctNet：几何与建模"]
+    ABI["C ABI / PInvoke"]
+    Native["OcctNative C++"]
+    OCCT["Open CASCADE 7.9"]
+    App --> UI
+    App --> Managed
+    UI --> Managed
+    Managed --> ABI
+    ABI --> Native
+    Native --> OCCT
 ```
 
 领域目录归属与无头建模边界规则详见 [架构与边界](./docs/zh-CN/02_架构与边界.md)。
