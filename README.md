@@ -4,7 +4,7 @@
 
 <h1 align="center">OcctCSharpBridge</h1>
 
-<p align="center">Reusable Open CASCADE Technology 7.9.0 to .NET bridge for CAD, BIM, and engineering applications.</p>
+<p align="center"><b>Build native B-Rep CAD in C# without writing your own C++ interop layer: OCCT solid modeling, booleans, fillets, STEP/IGES exchange, and WPF/WinForms/Avalonia viewer hosts.</b></p>
 
 <p align="center">
   <a href="./README.md">English</a> | <a href="./README.zh-CN.md">简体中文</a>

@@ -4,7 +4,7 @@
 
 <h1 align="center">OcctCSharpBridge</h1>
 
-<p align="center">面向 CAD、BIM 与工程应用的 Open CASCADE Technology 7.9.0 到 .NET 可复用桥接库。</p>
+<p align="center"><b>从 C# 调用真正的 OCCT 几何内核：BRep 实体建模、布尔、倒角、STEP/IGES 交换及三维视图，减少自写 C++/PInvoke 封装。</b></p>
 
 <p align="center">
   <a href="./README.md">English</a> | <a href="./README.zh-CN.md">简体中文</a>
