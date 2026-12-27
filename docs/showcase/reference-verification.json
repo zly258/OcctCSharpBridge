@@ -1,0 +1,10 @@
+{
+  "note": "Independent CadQuery/OCP reference, not executed via C# Bridge",
+  "cadquery": "2.7.0",
+  "ocp": "7.8.1.1",
+  "valid": true,
+  "solids": 1,
+  "faces": 113,
+  "volume_mm3": 470322.0373817348,
+  "source_volume_mm3": 470322.03738173156
+}

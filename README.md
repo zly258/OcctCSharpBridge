@@ -16,6 +16,22 @@
 
 OcctCSharpBridge 3.0 exposes Open CASCADE Technology (OCCT) 7.9.0 through a versioned ABI 5 native C boundary (`OcctNative`) and strongly typed .NET assemblies (`OcctNet`, `OcctNet.WinForms`, `OcctNet.Wpf`, and `OcctNet.Avalonia`). It stays strictly at the low-level geometry, modeling, and viewer layer—documents, feature trees, commands, undo/redo, snapping, grips, domain catalogs, and project persistence remain the responsibility of consuming applications.
 
+<p align="center"><a href="./assets/previews/social-preview-en.png"><img src="./assets/previews/social-preview-en.png" width="820" alt="OcctCSharpBridge actual host and independent OCCT reference"></a></p>
+
+<p align="center"><b><a href="https://github.com/zly258/OcctCSharpBridge/releases">Download Windows SDK</a> · <a href="./docs/showcase/">C# modeling example</a> · <a href="https://github.com/zly258/OcctCSharpBridge/tree/demo">Demo hosts</a> · <a href="./docs/en-US/README.md">API documentation</a></b></p>
+
+## A complete C# modeling workflow
+
+Create a flanged bearing mount using primitives, fillet and chamfer operations, Boolean holes, STEP export/readback, topology validation and isometric HLR. The [complete C# console example](./docs/showcase/Program.cs) was compiled against the actual current main managed assembly (.NET 10, zero warnings/errors).
+
+| Independent OCCT solid reference | Independent OCCT HLR reference |
+|---|---|
+| [<img src="./docs/showcase/bearing-mount-reference-model-preview.png" width="350" alt="Bearing mount reference solid">](./docs/showcase/bearing-mount-reference-model.png) | [<img src="./docs/showcase/bearing-mount-reference-hlr-preview.png" width="350" alt="Exact hidden-line reference">](./docs/showcase/bearing-mount-reference-hlr.svg) |
+
+The reference geometry was independently produced using CadQuery/OCP 7.8.1.1, with the same illustrative dimensions as the C# example. The STEP readback is one valid solid with 113 faces. **The reference renders are not a native C# Bridge run.** The matching OCCT 7.9.0 Linux SDK was unavailable in the verification environment.
+
+[Browse the C# project, STEP reference, HLR and verification](./docs/showcase/README.md). The published Windows 3.0.0-preview.1 SDK predates the main branch's HLR API; the example also compiles against it with `EnableHlr=false`.
+
 ## Highlights
 
 | Highlight | Why it matters |
@@ -71,11 +87,11 @@ The [demo](https://github.com/zly258/OcctCSharpBridge/tree/demo) branch contains
 
 | Windows WPF | Windows WinForms |
 | --- | --- |
-| ![Windows WPF reference host running OcctCSharpBridge](./assets/previews/wpf-demo-en.png) | ![Windows WinForms reference host running OcctCSharpBridge](./assets/previews/winform-demo-en.png) |
+| [<img src="./assets/previews/readme-preview/wpf-demo-en.png" width="350" alt="Windows WPF reference host running OcctCSharpBridge">](./assets/previews/wpf-demo-en.png) | [<img src="./assets/previews/readme-preview/winform-demo-en.png" width="350" alt="Windows WinForms reference host running OcctCSharpBridge">](./assets/previews/winform-demo-en.png) |
 
 | Windows Avalonia | Linux Avalonia |
 | --- | --- |
-| ![Windows Avalonia reference host running OcctCSharpBridge](./assets/previews/avalonia-win-demo-en.png) | ![Linux Avalonia reference host running OcctCSharpBridge](./assets/previews/avalonia-linux-demo-en.png) |
+| [<img src="./assets/previews/readme-preview/avalonia-win-demo-en.png" width="350" alt="Windows Avalonia reference host running OcctCSharpBridge">](./assets/previews/avalonia-win-demo-en.png) | [<img src="./assets/previews/readme-preview/avalonia-linux-demo-en.png" width="350" alt="Linux Avalonia reference host running OcctCSharpBridge">](./assets/previews/avalonia-linux-demo-en.png) |
 
 ## Quick Install
 

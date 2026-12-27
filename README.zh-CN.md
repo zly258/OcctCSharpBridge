@@ -16,6 +16,22 @@
 
 OcctCSharpBridge 3.0 通过版本化的 ABI 5 原生 C 边界（`OcctNative`）与强类型 .NET 程序集（`OcctNet`、`OcctNet.WinForms`、`OcctNet.Wpf`、`OcctNet.Avalonia`）封装 Open CASCADE Technology (OCCT) 7.9.0。项目严格保持在底层几何、建模与视图桥接层——文档模型、特征树、命令系统、撤销重做、捕捉、夹点、业务目录语义和项目持久化均归属上层应用。
 
+<p align="center"><a href="./assets/previews/social-preview-zh.png"><img src="./assets/previews/social-preview-zh.png" width="820" alt="OcctCSharpBridge 真实宿主界面及独立 OCCT 几何参考"></a></p>
+
+<p align="center"><b><a href="https://github.com/zly258/OcctCSharpBridge/releases">下载 Windows SDK</a> · <a href="./docs/showcase/">C# 建模案例</a> · <a href="https://github.com/zly258/OcctCSharpBridge/tree/demo">宿主示例</a> · <a href="./docs/zh-CN/README.md">中文 API 文档</a></b></p>
+
+## 从 C# 建模到 STEP 和消隐
+
+构建一个带法兰的轴承座示例，覆盖基元创建、底板圆角、安装脚倒角、布尔开孔、STEP 导出及回读、拓扑检查和轴测消隐。[完整 C# 控制台示例](./docs/showcase/Program.cs) 已使用主分支实际托管程序集进行 .NET 10 编译验证，0 警告、0 错误。
+
+| 独立 OCCT 实体参考 | 独立 OCCT 消隐参考 |
+|---|---|
+| [<img src="./docs/showcase/bearing-mount-reference-model-preview.png" width="350" alt="轴承座参考三维实体">](./docs/showcase/bearing-mount-reference-model.png) | [<img src="./docs/showcase/bearing-mount-reference-hlr-preview.png" width="350" alt="精确消隐参考图">](./docs/showcase/bearing-mount-reference-hlr.svg) |
+
+参考图由 CadQuery/OCP 7.8.1.1 按相同示例尺寸独立生成，STEP 回读得到 1 个有效实体、113 个面。**这些是独立几何参考，不是 C# Bridge 原生运行结果。** 当前验证环境没有匹配的 OCCT 7.9.0 Linux SDK。
+
+[查看完整 C# 工程、STEP 参考文件、消隐与验证说明](./docs/showcase/README.md)。当前公开 Windows 3.0.0-preview.1 SDK 尚未包含主分支新 HLR API，示例设置 `EnableHlr=false` 后同样编译通过。
+
 ## 核心特性
 
 | 特性 | 工程价值 |
@@ -71,11 +87,11 @@ OcctCSharpBridge 3.0 通过版本化的 ABI 5 原生 C 边界（`OcctNative`）�
 
 | Windows WPF | Windows WinForms |
 | --- | --- |
-| ![运行 OcctCSharpBridge 的 Windows WPF 参考宿主界面](./assets/previews/wpf-demo-zh.png) | ![运行 OcctCSharpBridge 的 Windows WinForms 参考宿主界面](./assets/previews/winform-demo-zh.png) |
+| [<img src="./assets/previews/readme-preview/wpf-demo-zh.png" width="350" alt="运行 OcctCSharpBridge 的 Windows WPF 参考宿主界面">](./assets/previews/wpf-demo-zh.png) | [<img src="./assets/previews/readme-preview/winform-demo-zh.png" width="350" alt="运行 OcctCSharpBridge 的 Windows WinForms 参考宿主界面">](./assets/previews/winform-demo-zh.png) |
 
 | Windows Avalonia | Linux Avalonia |
 | --- | --- |
-| ![运行 OcctCSharpBridge 的 Windows Avalonia 参考宿主界面](./assets/previews/avalonia-win-demo-zh.png) | ![运行 OcctCSharpBridge 的 Linux Avalonia 参考宿主界面](./assets/previews/avalonia-linux-demo-zh.png) |
+| [<img src="./assets/previews/readme-preview/avalonia-win-demo-zh.png" width="350" alt="运行 OcctCSharpBridge 的 Windows Avalonia 参考宿主界面">](./assets/previews/avalonia-win-demo-zh.png) | [<img src="./assets/previews/readme-preview/avalonia-linux-demo-zh.png" width="350" alt="运行 OcctCSharpBridge 的 Linux Avalonia 参考宿主界面">](./assets/previews/avalonia-linux-demo-zh.png) |
 
 ## 快速安装
 

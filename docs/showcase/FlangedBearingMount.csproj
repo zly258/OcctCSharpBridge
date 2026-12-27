@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <EnableHlr Condition="'$(EnableHlr)' == ''">true</EnableHlr>
+    <DefineConstants Condition="'$(EnableHlr)' == 'true'">$(DefineConstants);OCCTBRIDGE_HLR</DefineConstants>
+    <OcctBridgeSdkRoot Condition="'$(OCCTCSHARPBRIDGE_SDK)' != ''">$(OCCTCSHARPBRIDGE_SDK)</OcctBridgeSdkRoot>
+    <OcctBridgeSdkRoot Condition="'$(OcctBridgeSdkRoot)' == ''">$(ProgramFiles)\OcctCSharpBridge\SDK\3.0\win-x64</OcctBridgeSdkRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="OcctNet">
+      <HintPath>$(OcctBridgeSdkRoot)/OcctNet.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+</Project>
